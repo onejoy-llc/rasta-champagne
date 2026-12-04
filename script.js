@@ -1,59 +1,191 @@
-const U = "https://fukuokashare.com/rasuta/wp-content/uploads/";
-
-const gallery = ["BBYR2099","ENFV2260","ORPQ4986","MSLY8331","EESR6939","THMW7660","LDIT1765","XRTU8604","QJUW8092","FNOO2162","MIJL8640","PJCT8298","VOMR0875"]
-  .map(n => `${U}2026/04/${n}.jpeg`);
-
-const img = n => `${U}2026/03/${n}.jpg`;
-const drinks = [
-  { name:"リステル", images:["SLRL9790","XAPN6117","EIUJ9955","PFFU3614","YDFS7652","XMTT3972"], type:"マスカット／ピーチ／フランボアーズ／青りんご／パイナップル＆パッション／ライチ&ピンクグレープフルーツ（おすすめ）", desc:"甘口で飲みやすい、香り強めのフルーツ系スパークリング", price:"¥3,400", alcohol:"2.5％～", rec:true },
-  { name:"バーロワイヤル", images:["SCGE0669","DGJW5071","AJQG3206","MBLW1660","DAEE8612","XSES3028"], type:"グリーンアップル／ストロベリー／ピーチ／マンゴー／ライチ／レモン（おすすめ）", desc:"果実感のある香りと爽やかな余韻が楽しめるフルーツ系スパークリング", price:"¥2,800", alcohol:"3.9%", rec:true },
-  { name:"シャメイ<br>スパークリング", images:["LTQB0955","TDKR7360","JTOS5541"], type:"レッドグレープ（オススメ）／アップル／ホワイトグレープジュース", desc:"ジュース感覚で飲みやすい、香り重視のデザート系ノンアルスパークリング", price:"¥2,650", alcohol:"ノンアルコール", rec:true },
-  { name:"ポパンドール<br>ベリーウィズベリー", images:["NEHF6322"], type:"ベリーウィズベリー", desc:"ベリーの風味が際立つ個性的一本。しっかりとした果実感を楽しめます。", price:"¥2,600", alcohol:"6.5%", rec:false },
-  { name:"ハイパー・エドシック<br>ブリュット", images:["NHFF7696"], type:"ブリュット", desc:"キレのある辛口で、洗礼された大人の味わい。シャンパンらしい本格的な一本。", price:"¥6,000", alcohol:"12%", rec:true },
-  { name:"パティオ<br>フィリッツァンテ", images:["PLQO1006","CLMT2814"], type:"ペリカ／アランチャロッサ", desc:"甘く華やか、飲みやすいフルーツ微発泡", price:"¥2,800", alcohol:"4%", rec:false },
-  { name:"モアンドール アイス", images:["YCGW6694"], type:"アイス", desc:"爽やかでスッキリとした後味が魅力。エクストラドライよりも軽やかで、飲みやすさを重視した仕上がりです。", price:"¥2,750", alcohol:"8.5%", rec:true },
-  { name:"モアンドール<br>エクストラ ドライ", images:["RMVB5171"], type:"エクストラ ドライ", desc:"ほどよいキレとほのかなビター感が特徴の、バランスの取れた一本。スタンダードな味わいで、基準となるシャンパンです。", price:"¥2,750", alcohol:"8.5%", rec:false },
-  { name:"モアンドール ロゼ", images:["YCVT7076"], type:"ロゼ", desc:"華やかなロゼの香りとともに、しっかりとした味わいを楽しめる一本。個性的な余韻が印象的です。", price:"¥2,750", alcohol:"8.5%", rec:false },
-  { name:"アンジュエール ロゼ", images:["QCSN9758"], type:"ロゼ", desc:"やわらかな甘みとロゼ特有の華やかさが調和した、優雅な味わい。", price:"¥2,600", alcohol:"8.5%", rec:false },
-  { name:"アンジュエール<br>ノワール", images:["IORA0623"], type:"ノワール", desc:"王道のシャンパンらしいキレとコクを兼ね備えた一本。しっかりとした味わいを求める方におすすめです。", price:"¥2,600", alcohol:"8.5%", rec:true },
-  { name:"デリカ スパークリング ロゼ", images:["EVDY5519"], type:"ロゼ", desc:"ややコクのある味わいで、しっかりとした飲みごたえを感じられる一本です。", price:"¥2,900", alcohol:"8.5%", rec:false },
-  { name:"デリカ スパークリング 白", images:["XUZM9568"], type:"白", desc:"軽すぎず、しっかりとしたシャンパンの味わいを楽しめるバランスの良い仕上がり。", price:"¥2,900", alcohol:"8.5%", rec:false },
-];
-
+/* 表示内容は data.js（管理画面が書き出す）の window.SITE から組み立てます */
+const S = window.SITE || {};
 const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/* ギャラリー（2周分並べて無限スクロール） */
-$("#galleryA").innerHTML = [...gallery, ...gallery].map(s => `<img src="${s}" alt="" loading="lazy">`).join("");
+/* ---- 日本語を文節の切れ目だけで折り返すための <wbr> 挿入 ---- */
+const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
+const isContent = w => /^[一-鿿々〇ァ-ヺーA-Za-z0-9０-９Ａ-Ｚａ-ｚ¥]/.test(w);
+const isOpen = w => /^[「『（(［\[【〈《“‘]/.test(w);
+const isClose = w => /[、。！？!?」』）)］\]】〉》”’・／\/：:]$/.test(w);
+function phrase(line) {
+  if (!seg) return esc(line);
+  const ws = [...seg.segment(line)].map(x => x.segment);
+  let out = "", prev = "p";
+  ws.forEach((w, i) => {
+    let kind = isContent(w) ? "c" : /^\s+$/.test(w) ? "s" : isOpen(w) ? "o" : isClose(w) ? "x" : "h";
+    // 「お送り」「ご相談」など、お／ご ＋ 自立語は文節の頭として扱う
+    if (kind === "h" && /^[おご]$/.test(w) && ws[i + 1] && isContent(ws[i + 1])) kind = "c";
+    if (i > 0 && prev !== "o" && prev !== "s" && ((kind === "c" && prev !== "c") || kind === "o" || (prev === "x" && kind !== "x"))) out += "<wbr>";
+    out += esc(w);
+    prev = kind;
+  });
+  return out;
+}
+/* 文章 → HTML（改行は <br>、*強調* は <b>） */
+function ph(text, br = "<br>") {
+  return String(text || "").split("\n").map(line =>
+    line.split("*").map((part, i) => i % 2 ? `<b${/^[\d,.]+$/.test(part) ? ' class="num"' : ""}>${esc(part)}</b>` : phrase(part)).join("")
+  ).join(br);
+}
+const plain = (text, br = "<br>") => esc(text).replace(/\n/g, br);
+const set = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
+const lineIco = '<svg class="ico"><use href="#i-line"/></svg>';
+const pub = list => (Array.isArray(list) ? list : []).filter(x => x && x.pub !== false);
+const no = i => String(i + 1).padStart(2, "0");
 
-/* 商品カード */
-$("#drinks").innerHTML = drinks.map((d, i) => `
-  <button class="drink" data-i="${i}" aria-label="${d.name.replace(/<br>/g, " ")}の詳細">
+/* ---- 共通 ---- */
+document.querySelectorAll(".js-line").forEach(a => { a.href = S.line || "#"; });
+
+/* ---- ヒーロー ---- */
+const H = S.hero || {};
+$("#heroImg").src = H.image || "";
+set("#heroKicker", esc(H.kicker));
+set("#heroSmall", esc(H.small));
+set("#heroBig", esc(H.big));
+set("#heroLead", ph(H.lead, '<br class="sp">'));
+set("#heroSub", ph(H.sub));
+set("#heroBtn", esc(H.button));
+const C = S.campaign || {};
+set("#facts", (S.facts || []).map(f => `<li><span class="facts__label">${esc(f.label)}</span><span class="facts__val">${ph(f.value)}</span></li>`).join("")
+  + (C.value ? `<li class="facts__camp"><span class="facts__label">${esc(C.label)}</span><span class="facts__val">${ph(C.value)}</span></li>` : ""));
+
+/* ---- 制作実績 ---- */
+const works = pub(S.works).filter(w => w.img);
+set("#galleryCap", ph((S.gallery || {}).caption));
+set("#worksIntro", ph(S.worksIntro));
+(() => {
+  if (!works.length) { $("#gallery").hidden = true; $("#works").hidden = true; return; }
+  // 流れる帯：実績の写真を2周分
+  let imgs = works.map(w => w.img);
+  while (imgs.length < 8) imgs = imgs.concat(imgs);
+  set("#strip", [...imgs, ...imgs].map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join(""));
+
+  const cats = [...new Set(works.map(w => (w.cat || "").trim()).filter(Boolean))];
+  let cat = "", showAll = false, shown = [];
+  const limit = () => innerWidth < 640 ? 6 : innerWidth < 1100 ? 9 : 8;
+  const grid = $("#worksGrid"), more = $("#worksMore"), filters = $("#worksFilters");
+  function draw() {
+    const list = cat ? works.filter(w => (w.cat || "").trim() === cat) : works;
+    shown = showAll ? list : list.slice(0, limit());
+    grid.innerHTML = shown.map((w, i) => `
+      <button class="work" data-i="${i}" aria-label="${esc(w.title || "制作実績")}を拡大">
+        <img src="${esc(w.img)}" alt="${esc(w.title || "")}" loading="lazy">
+        <span class="work__no num">${no(i)}</span>
+        ${w.title || w.cat ? `<span class="work__cap">${w.cat ? `<span class="work__cat">${esc(w.cat)}</span>` : ""}${w.title ? `<span class="work__title">${esc(w.title)}</span>` : ""}</span>` : ""}
+      </button>`).join("");
+    more.hidden = showAll || list.length <= shown.length;
+    more.textContent = `もっと見る（全${list.length}件）`;
+    filters.querySelectorAll("button").forEach(b => b.classList.toggle("is-on", b.dataset.cat === cat));
+  }
+  if (cats.length) {
+    filters.innerHTML = [["", "すべて"], ...cats.map(c => [c, c])].map(([v, l]) => `<button data-cat="${esc(v)}">${esc(l)}</button>`).join("");
+    filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cat = b.dataset.cat; showAll = false; draw(); } });
+  }
+  more.addEventListener("click", () => { showAll = true; draw(); });
+  draw();
+
+  /* 拡大表示 */
+  const lb = $("#lb"); let cur = 0;
+  const show = i => {
+    cur = (i + shown.length) % shown.length;
+    const w = shown[cur];
+    $("#lbImg").src = w.img; $("#lbImg").alt = w.title || "";
+    $("#lbCount").textContent = `${no(cur)} / ${no(shown.length - 1)}`;
+    $("#lbCat").textContent = w.cat || ""; $("#lbTitle").textContent = w.title || "";
+  };
+  const open = i => { show(i); lb.hidden = false; document.body.classList.add("lock"); requestAnimationFrame(() => lb.classList.add("is-open")); };
+  const close = () => { lb.classList.remove("is-open"); document.body.classList.remove("lock"); setTimeout(() => { lb.hidden = true; }, 250); };
+  grid.addEventListener("click", e => { const b = e.target.closest(".work"); if (b) open(+b.dataset.i); });
+  $("#lbClose").addEventListener("click", close);
+  $("#lbPrev").addEventListener("click", () => show(cur - 1));
+  $("#lbNext").addEventListener("click", () => show(cur + 1));
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb__fig")) close(); });
+  document.addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+  let sx = null;
+  lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+})();
+
+/* ---- 選ばれる理由 ---- */
+set("#reasons", (S.reasons || []).map((r, i) => `
+  <article class="reason reveal">
+    <figure><img loading="lazy" src="${esc(r.img)}" alt=""></figure>
+    <span class="reason__no">${no(i)}</span>
+    <h3 data-fit>${esc(r.title)}</h3>
+    <p>${ph(r.text)}</p>
+  </article>`).join(""));
+
+/* ---- 商品 ---- */
+const drinks = pub(S.drinks);
+const T = S.lineupTile || {};
+set("#lineupNote", ph(S.lineupNote));
+set("#drinks", drinks.map((d, i) => `
+  <button class="drink" data-i="${i}" aria-label="${esc(d.name)}の詳細">
     ${d.rec ? '<span class="tag">オススメ</span>' : ""}
-    <span class="drink__img"><img src="${img(d.images[0])}" alt="" loading="lazy"></span>
-    <span class="drink__name">${d.name.replace(/<br>/g, " ")}</span>
-    <span class="drink__alc">Alc: ${d.alcohol}</span>
-    <span class="drink__price"><span class="num">${d.price}</span><small>（税込）</small></span>
+    <span class="drink__img"><img src="${esc((d.images || [])[0] || "")}" alt="" loading="lazy"></span>
+    <span class="drink__name">${esc(d.name)}</span>
+    <span class="drink__alc">Alc: ${esc(d.alcohol)}</span>
+    <span class="drink__price"><span class="num">${esc(d.price)}</span><small>（税込）</small></span>
     <span class="drink__more" aria-hidden="true">＋</span>
-  </button>`).join("") + `
-  <a class="drink-cta" href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener">
-    <span class="num">26</span>
-    <span class="drink-cta__t">フレーバー違いを<wbr>含め<wbr>全26種。<br>迷ったら<wbr>LINEで<wbr>ご相談ください。</span>
-    <span class="link-arrow"><svg class="ico"><use href="#i-line"/></svg>LINEで相談する</span>
-  </a>`;
+  </button>`).join("") + (T.text ? `
+  <a class="drink-cta" href="${esc(S.line || "#")}" target="_blank" rel="noopener">
+    <span class="num">${esc(T.number)}</span>
+    <span class="drink-cta__t">${ph(T.text)}</span>
+    <span class="link-arrow">${lineIco}LINEで相談する</span>
+  </a>` : ""));
 
-/* モーダル */
+const W = S.wrapping || {};
+set("#extras", `
+  <div class="extras__wrap">
+    <p class="extras__label">WRAPPING ONLY</p>
+    <h3>${esc(W.title)}</h3>
+    <p class="price"><span class="num">${esc(W.price)}</span><small>（税込）</small></p>
+    <p class="extras__text">${ph(W.text)}</p>
+    <a class="link-arrow" href="${esc(S.line || "#")}" target="_blank" rel="noopener">${lineIco}LINEで相談する</a>
+  </div>
+  <dl class="extras__opt">${(S.options || []).map(o => `<div><dt>${esc(o.name)}</dt><dd><span class="num">${esc(o.price)}</span><small>（税込）</small></dd></div>`).join("")}</dl>`);
+
+const P = S.shipping || {}, rows = P.rows || [];
+set("#ship", `
+  <div class="ship__head">
+    <p class="extras__label">SHIPPING</p>
+    <h3 data-fit><span class="gold">${plain(P.title)}</span></h3>
+    <p class="ship__cap">${esc(P.caption)}</p>
+  </div>
+  <table>
+    <thead><tr><th>お届け先</th><th>${esc(P.col1)}</th><th>${esc(P.col2)}</th><th>${esc(P.col3)}</th></tr></thead>
+    <tbody>${rows.map((r, i) => `<tr><th>${esc(r.area)}</th><td>${esc(r.a)}</td><td>${esc(r.b)}</td>${i ? "" : `<td rowspan="${rows.length}" class="free">${plain(P.free)}</td>`}</tr>`).join("")}</tbody>
+  </table>`);
+
+/* ---- 流れ・FAQ・お問い合わせ・法的表示 ---- */
+set("#flowList", (S.flow || []).map((f, i) => `
+  <li class="reveal"><figure><img loading="lazy" src="${esc(f.img)}" alt=""></figure><span class="flow__no">${no(i)}</span><h3>${esc(f.title)}</h3><p>${ph(f.text)}${f.note ? `<small>${ph(f.note)}</small>` : ""}</p></li>`).join(""));
+set("#faqList", (S.faq || []).map((f, i) => `<details class="reveal"${i ? "" : " open"}><summary>${esc(f.q)}</summary><p>${ph(f.a)}</p></details>`).join(""));
+const K = S.contact || {};
+$("#ctaImg").src = K.image || "";
+set("#ctaTitle", esc(K.title)); set("#ctaLead", esc(K.lead)); set("#ctaText", ph(K.text)); set("#ctaBtn", esc(K.button));
+set("#legal", (S.legal || []).map(l => `<details><summary>${esc(l.title)}</summary><dl>${(l.rows || []).map(r => `<dt>${esc(r.k)}</dt><dd>${plain(r.v)}</dd>`).join("")}</dl></details>`).join(""));
+const F = S.footer || {};
+set("#footWarn", esc(F.warn)); set("#footCopy", esc(F.copy));
+
+/* ---- 商品モーダル ---- */
 const modal = $("#modal");
 function openModal(d) {
-  $("#mName").textContent = d.name.replace(/<br>/g, " ");
+  const imgs = d.images || [];
+  $("#mName").textContent = d.name;
   $("#mType").textContent = d.type;
   $("#mDesc").textContent = d.desc;
   $("#mAlc").textContent = d.alcohol;
   $("#mPrice").textContent = d.price;
   $("#mBadge").hidden = !d.rec;
-  $("#mImg").src = img(d.images[0]);
-  const thumbs = $("#mThumbs");
-  thumbs.innerHTML = d.images.length > 1
-    ? d.images.map((n, i) => `<img src="${img(n)}" alt="" class="${i ? "" : "is-on"}">`).join("") : "";
+  $("#mImg").src = imgs[0] || "";
+  $("#mThumbs").innerHTML = imgs.length > 1 ? imgs.map((n, i) => `<img src="${esc(n)}" alt="" class="${i ? "" : "is-on"}">`).join("") : "";
   modal.hidden = false;
   document.body.classList.add("lock");
   requestAnimationFrame(() => modal.classList.add("is-open"));
@@ -63,10 +195,7 @@ function closeModal() {
   document.body.classList.remove("lock");
   setTimeout(() => { modal.hidden = true; }, 300);
 }
-$("#drinks").addEventListener("click", e => {
-  const c = e.target.closest(".drink");
-  if (c) openModal(drinks[c.dataset.i]);
-});
+$("#drinks").addEventListener("click", e => { const c = e.target.closest(".drink"); if (c) openModal(drinks[c.dataset.i]); });
 $("#mThumbs").addEventListener("click", e => {
   if (e.target.tagName !== "IMG") return;
   $("#mImg").src = e.target.src;
@@ -76,7 +205,7 @@ $("#mClose").addEventListener("click", closeModal);
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
-/* 年齢確認 */
+/* ---- 年齢確認 ---- */
 const age = $("#age");
 let verified = false;
 try { verified = localStorage.getItem("ageVerified") === "true"; } catch (_) {}
@@ -87,18 +216,28 @@ $("#ageYes").addEventListener("click", () => {
 });
 $("#ageNo").addEventListener("click", () => { location.href = "https://www.google.com"; });
 
-/* ヘッダー */
+/* ---- ヘッダー・下部ボタン・スクロール表示 ---- */
 const header = $("#header");
 const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 10);
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-/* 下部ボタン：最後のCONTACTが見えている間は重複するので隠す */
-const dock = document.querySelector(".dock");
-new IntersectionObserver(es => es.forEach(e => dock.classList.toggle("is-hidden", e.isIntersecting)), { threshold: 0.5 })
-  .observe(document.querySelector(".cta__body"));
+const dock = $(".dock");
+new IntersectionObserver(es => es.forEach(e => dock.classList.toggle("is-hidden", e.isIntersecting)), { threshold: 0.5 }).observe($(".cta__body"));
 
-/* スクロール表示 */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
 }), { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---- 1行に収めたい見出しは、枠からはみ出す分だけ文字を縮める ---- */
+function fit() {
+  document.querySelectorAll("[data-fit]").forEach(el => {
+    el.style.fontSize = "";
+    const w = el.clientWidth, c = el.scrollWidth;
+    if (w && c > w + 1) el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * w / c * 100) / 100 + "px";
+  });
+}
+$("#heroLead").setAttribute("data-fit", "");
+fit();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 120); });

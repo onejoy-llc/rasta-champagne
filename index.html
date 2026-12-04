@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -29,46 +29,41 @@
 <header class="header" id="header">
   <a href="#top" class="wordmark">RASTA <span>CHAMPAGNE</span></a>
   <nav class="nav">
-    <a href="#gallery">イメージ</a>
     <a href="#reason">選ばれる理由</a>
+    <a href="#works">制作実績</a>
     <a href="#lineup">商品一覧＆価格</a>
     <a href="#flow">利用の流れ</a>
     <a href="#faq">よくあるご質問</a>
   </nav>
-  <a class="btn btn--line btn--sm header__line" href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINE相談</a>
+  <a class="btn btn--line btn--sm header__line js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINE相談</a>
 </header>
 
 <main id="top">
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero__photo"><img src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/03/IMG_2800.jpg" alt="RASTA CHAMPAGNE"></div>
+  <div class="hero__photo"><img id="heroImg" alt="RASTA CHAMPAGNE"></div>
   <p class="hero__side" aria-hidden="true">ORIGINAL CHAMPAGNE — FUKUOKA, JAPAN</p>
   <div class="hero__copy">
-    <p class="kicker"><i class="tri"></i>VIP ORIGINAL CHAMPAGNE</p>
-    <h1 class="hero__title"><span class="hero__title-s">最短</span><span class="gold">翌日発送</span></h1>
-    <p class="hero__lead">完全オリジナルデザインを、<br class="sp"><b>LINE一本</b>で。</p>
-    <p class="hero__sub">現場を知るプロが、<wbr>唯一無二の一本をご提案</p>
+    <p class="kicker"><i class="tri"></i><span id="heroKicker"></span></p>
+    <h1 class="hero__title"><span class="hero__title-s" id="heroSmall"></span><span class="gold" id="heroBig" data-fit></span></h1>
+    <p class="hero__lead" id="heroLead"></p>
+    <p class="hero__sub" id="heroSub"></p>
     <div class="hero__cta">
-      <a class="btn btn--line btn--xl" href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINEで無料相談</a>
+      <a class="btn btn--line btn--xl js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg><span id="heroBtn"></span></a>
       <a class="link-arrow" href="#lineup">商品一覧＆価格を見る</a>
     </div>
   </div>
-  <ul class="facts">
-    <li><span class="facts__label">デザイン料金</span><span class="facts__val">完全<b>無料</b></span></li>
-    <li><span class="facts__label">シャンパンの種類</span><span class="facts__val"><b class="num">26</b>種</span></li>
-    <li><span class="facts__label">12本以上のご発注で</span><span class="facts__val">送料<b>無料</b></span></li>
-    <li class="facts__camp"><span class="facts__label">OPEN CAMPAIGN</span><span class="facts__val">ネックシール・キャップ<b>無料</b></span></li>
-  </ul>
+  <ul class="facts" id="facts"></ul>
 </section>
 
-<!-- GALLERY -->
+<!-- GALLERY（流れる帯） -->
 <section class="gallery" id="gallery">
   <div class="bigword" aria-hidden="true"><div class="bigword__track"><span>ONE AND ONLY BOTTLE</span><span>ONE AND ONLY BOTTLE</span><span>ONE AND ONLY BOTTLE</span><span>ONE AND ONLY BOTTLE</span></div></div>
-  <div class="strip"><div class="strip__track" id="galleryA"></div></div>
+  <div class="strip"><div class="strip__track" id="strip"></div></div>
   <div class="gallery__cap">
     <p class="sec-no">01 — GALLERY</p>
-    <p>主役の名前、店のロゴ、写真。<br>すべてを一本に載せる、<wbr>フルオーダーのオリシャン。</p>
+    <p id="galleryCap"></p>
   </div>
 </section>
 
@@ -78,139 +73,66 @@
     <p class="sec-no">02 — WHY CHOOSE US</p>
     <h2>選ばれる理由</h2>
   </header>
-  <div class="reasons">
-    <article class="reason reveal">
-      <figure><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/04/BBYR2099.jpeg" alt=""></figure>
-      <span class="reason__no">01</span>
-      <h3>圧倒的なデザイン</h3>
-      <p>夜の街で<wbr>一番目立つ、<wbr>ド派手で<wbr>高級感のある<wbr>デザインを<wbr>専属デザイナーが<wbr>形にします。</p>
-    </article>
-    <article class="reason reveal">
-      <figure><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/04/ENFV2260.jpeg" alt=""></figure>
-      <span class="reason__no">02</span>
-      <h3>現場目線の「映え」</h3>
-      <p>主役や<wbr>店のロゴが<wbr>どう目立つかを<wbr>計算し尽くした<wbr>提案をいたします。</p>
-    </article>
-    <article class="reason reveal">
-      <figure><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/04/ORPQ4986.jpeg" alt=""></figure>
-      <span class="reason__no">03</span>
-      <h3>完全オリジナル</h3>
-      <p>誰とも被らない、<wbr>世界に一つだけの<wbr>オーダーメイドで<wbr>主役を<wbr>ロックオンします。</p>
-    </article>
-  </div>
+  <div class="reasons" id="reasons"></div>
+</section>
+
+<!-- WORKS 制作実績 -->
+<section class="sec sec--dark" id="works">
+  <header class="head head--row reveal">
+    <div>
+      <p class="sec-no">03 — WORKS</p>
+      <h2>制作実績</h2>
+    </div>
+    <p class="head__note" id="worksIntro"></p>
+  </header>
+  <div class="filters" id="worksFilters"></div>
+  <div class="works" id="worksGrid"></div>
+  <div class="works__more"><button class="link-arrow" id="worksMore" hidden>もっと見る</button></div>
 </section>
 
 <!-- LINEUP -->
-<section class="sec sec--dark" id="lineup">
+<section class="sec" id="lineup">
   <header class="head reveal">
-    <p class="sec-no">03 — DRINK LINEUP</p>
+    <p class="sec-no">04 — DRINK LINEUP</p>
     <h2>商品一覧＆価格</h2>
-    <p class="head__note">カードをタップすると<wbr>詳細・価格を<wbr>確認できます。</p>
+    <p class="head__note" id="lineupNote"></p>
   </header>
   <div class="drinks" id="drinks"></div>
-
-  <div class="extras reveal">
-    <div class="extras__wrap">
-      <p class="extras__label">WRAPPING ONLY</p>
-      <h3>ラッピングのみ</h3>
-      <p class="price"><span class="num">¥1,450</span><small>（税込）</small></p>
-      <p class="extras__text">持ち込みシャンパンへの<wbr>ラッピングも<wbr>可能です。<br>お気軽に<wbr>ご相談ください！</p>
-      <a class="link-arrow" href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINEで相談する</a>
-    </div>
-    <dl class="extras__opt">
-      <div><dt>キャップ</dt><dd><span class="num">¥379</span><small>（税込）</small></dd></div>
-      <div><dt>ネックシール</dt><dd><span class="num">¥258</span><small>（税込）</small></dd></div>
-    </dl>
-  </div>
-
-  <div class="ship reveal">
-    <div class="ship__head">
-      <p class="extras__label">SHIPPING</p>
-      <h3><span class="gold">12本以上発注で<br>送料無料！</span></h3>
-      <p class="ship__cap">送料表（税込）</p>
-    </div>
-    <table>
-      <thead><tr><th>お届け先</th><th>1〜6本</th><th>7〜11本</th><th>12本以上</th></tr></thead>
-      <tbody>
-        <tr><th>北海道・東北</th><td>¥2,600</td><td>¥3,450</td><td rowspan="7" class="free">送料<br>無料</td></tr>
-        <tr><th>信越・関東</th><td>¥2,270</td><td>¥3,140</td></tr>
-        <tr><th>北陸・東海</th><td>¥2,000</td><td>¥2,880</td></tr>
-        <tr><th>近畿・四国</th><td>¥1,870</td><td>¥2,740</td></tr>
-        <tr><th>中国・九州</th><td>¥1,760</td><td>¥2,630</td></tr>
-        <tr><th>福岡県内</th><td>¥1,690</td><td>¥2,570</td></tr>
-        <tr><th>沖縄</th><td>¥2,010</td><td>¥2,930</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <div class="extras reveal" id="extras"></div>
+  <div class="ship reveal" id="ship"></div>
 </section>
 
 <!-- FLOW -->
-<section class="sec" id="flow">
+<section class="sec sec--dark" id="flow">
   <header class="head reveal">
-    <p class="sec-no">04 — HOW TO ORDER</p>
+    <p class="sec-no">05 — HOW TO ORDER</p>
     <h2>利用の流れ</h2>
   </header>
-  <ol class="flow">
-    <li class="reveal"><figure><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/02/IMG_2673.jpg" alt=""></figure><span class="flow__no">01</span><h3>発注</h3><p>ご希望のデザイン、<wbr>本数、<wbr>納期を<wbr>LINEで<wbr>サクッと<wbr>お伺いします。</p></li>
-    <li class="reveal"><figure><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/04/MIJL8640.jpeg" alt=""></figure><span class="flow__no">02</span><h3>デザイン</h3><p>専属デザイナーが<wbr>ド派手な<wbr>オリジナルデザインを<wbr>制作します。<small>※デザイン対応：<wbr>10時～18時<wbr>（時間外の制作は<wbr>ご相談ください）</small></p></li>
-    <li class="reveal"><figure><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/02/IMG_2674.jpg" alt=""></figure><span class="flow__no">03</span><h3>入金</h3><p>デザイン確定後、<wbr>指定の口座へ<wbr>ご入金を<wbr>お願いいたします。</p></li>
-    <li class="reveal"><figure><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/04/MSLY8331.jpeg" alt=""></figure><span class="flow__no">04</span><h3>本制作</h3><p>剥がれにくく、<wbr>水に強い<wbr>特殊プリントを施し、<wbr>丁寧に仕上げます。</p></li>
-    <li class="reveal"><figure><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/04/EESR6939.jpeg" alt=""></figure><span class="flow__no">05</span><h3>納品</h3><p>厳重に梱包の上、<wbr>ご指定の場所へ<wbr>爆速で<wbr>お届けいたします！</p></li>
-  </ol>
+  <ol class="flow" id="flowList"></ol>
 </section>
 
 <!-- FAQ -->
 <section class="sec sec--split" id="faq">
   <header class="head reveal">
-    <p class="sec-no">05 — FAQ</p>
+    <p class="sec-no">06 — FAQ</p>
     <h2>よくある<br class="pc">ご質問</h2>
   </header>
-  <div class="faq">
-    <details class="reveal" open><summary>納期はどのくらいですか？</summary><p>最短2日</p></details>
-    <details class="reveal"><summary>１本からの注文について</summary><p>一本からの<wbr>注文取り扱い<wbr>ございますので<wbr>気軽に<wbr>お問合せ<wbr>ご注文<wbr>お願い致します。</p></details>
-    <details class="reveal"><summary>デザインについて</summary><p>背景変更や<wbr>文字入れ、<wbr>使用ロゴや<wbr>人物の画像、<wbr>イメージ画像などを<wbr>いただき<wbr>いろいろな<wbr>オリシャンデザインを<wbr>可能にします。</p></details>
-  </div>
+  <div class="faq" id="faqList"></div>
 </section>
 
 <!-- CONTACT -->
 <section class="cta" id="contact">
-  <div class="cta__photo"><img loading="lazy" src="https://fukuokashare.com/rasuta/wp-content/uploads/2026/04/THMW7660.jpeg" alt=""></div>
+  <div class="cta__photo"><img id="ctaImg" loading="lazy" alt=""></div>
   <div class="cta__body reveal">
-    <p class="sec-no">06 — CONTACT</p>
-    <h2><span class="gold">ご相談・お見積もり</span></h2>
-    <p class="cta__lead">お問合せ・ご注文はすべてLINEで承ります</p>
-    <p class="cta__text">「こんなデザインできる？」<wbr>「〇〇日までに欲しい！」<wbr>など、<wbr>ざっくりとした<wbr>ご要望でも<wbr>スタッフが<wbr>丁寧に<wbr>対応いたします。<wbr>24時間受付中ですので、<wbr>お気軽に<wbr>メッセージを<wbr>お送りください。</p>
-    <a class="btn btn--line btn--xl" href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINEで相談する</a>
+    <p class="sec-no">07 — CONTACT</p>
+    <h2 data-fit><span class="gold" id="ctaTitle"></span></h2>
+    <p class="cta__lead" id="ctaLead" data-fit></p>
+    <p class="cta__text" id="ctaText"></p>
+    <a class="btn btn--line btn--xl js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg><span id="ctaBtn"></span></a>
   </div>
 </section>
 
-<!-- 法的表示 -->
-<section class="legal">
-  <details>
-    <summary>酒類販売管理者標識について</summary>
-    <dl>
-      <dt>販売の名称及び所在地</dt><dd>株式会社夢叶<br>福岡市博多区博多駅前3-7-3-301</dd>
-      <dt>酒類販売管理者の氏名</dt><dd>森永泰希</dd>
-      <dt>酒類販売管理研修受講年月日</dt><dd>2026/02/16</dd>
-      <dt>酒類販売管理研修受講期限</dt><dd>2029/02/15</dd>
-      <dt>研修実施団体</dt><dd>一般社団法人日本研修機構</dd>
-    </dl>
-  </details>
-  <details>
-    <summary>特定商取引に関する法律に基づく表示</summary>
-    <dl>
-      <dt>販売業者</dt>
-      <dd>株式会社夢叶<br>〒812-0011<br>福岡市博多区博多駅前 3-7-3-301<br>電話：070-1473-1686<br>FAX : 092-406-2770<br>e-mail : yumekyo@wd5.so-net.ne.jp</dd>
-      <dt>代表者/販売責任者</dt><dd>代表取締役 森永泰希</dd>
-      <dt>販売価格</dt><dd>HP内の料金表にて表示</dd>
-      <dt>代金支払時期・支払方法</dt><dd>クレジット（一括のみ）又は代金引換</dd>
-      <dt>商品引渡し時期</dt><dd>商品お申し込み後、一週間以内</dd>
-      <dt>商品代金以外の料金</dt><dd>送料は宅配業者の料金によります<br>代金引換手数料はお客様の負担となります</dd>
-      <dt>商品の引渡し・引取りまたは変換についての特約事項</dt>
-      <dd>弊社のミス、大陥品の場合は商品到着後7日以内にご連絡ください。弊社送料負担にて交換させていただきます。<br>（着払いにてご返送ください）<br><br>商品到着後7日以上経過した場合はキャンセル・交換・返品・返金に応じかねます。商品到着後はお早めに品物をご確認いただきますようお願いいたします。<br><br>商品の性質上、抜栓後の交換・返品・返金はご容赦ください。<br><br>＜返送先＞<br>〒812-0011<br>福岡市博多区博多駅前 3-7-3-301<br>株式会社夢叶</dd>
-    </dl>
-  </details>
-</section>
+<section class="legal" id="legal"></section>
 
 </main>
 
@@ -219,19 +141,19 @@
   <a href="#top" class="wordmark wordmark--lg">RASTA <span>CHAMPAGNE</span></a>
   <nav>
     <a href="#top">HOME</a>
-    <a href="#gallery">GALLERY</a>
+    <a href="#works">WORKS</a>
     <a href="#lineup">商品一覧＆価格</a>
     <a href="#flow">FLOW</a>
   </nav>
-  <p class="footer__warn">お酒は20歳になってから。</p>
-  <p class="footer__copy">© 2024 株式会社夢叶 / RASTA CHAMPAGNE. All rights reserved.</p>
+  <p class="footer__warn" id="footWarn"></p>
+  <p class="footer__copy" id="footCopy"></p>
 </footer>
 
 <!-- スマホ用 下部固定ボタン -->
 <nav class="dock" aria-label="クイックメニュー">
   <a href="#lineup" class="dock__sub"><svg class="ico"><use href="#i-bottle"/></svg><span>商品・価格</span></a>
-  <a href="#flow" class="dock__sub"><svg class="ico"><use href="#i-flow"/></svg><span>注文の流れ</span></a>
-  <a href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener" class="dock__main">
+  <a href="#works" class="dock__sub"><svg class="ico"><use href="#i-works"/></svg><span>制作実績</span></a>
+  <a href="#" target="_blank" rel="noopener" class="dock__main js-line">
     <svg class="ico"><use href="#i-line"/></svg>
     <span><small>24時間受付・デザイン無料</small>LINEで無料相談</span>
   </a>
@@ -254,17 +176,29 @@
         <dt>ALCOHOL</dt><dd id="mAlc"></dd>
       </dl>
       <p class="modal__price"><span class="num" id="mPrice"></span><small>（税込）</small></p>
-      <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINEで相談する</a>
+      <a class="btn btn--line btn--block js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINEで相談する</a>
     </div>
   </div>
 </div>
 
+<!-- 制作実績の拡大表示 -->
+<div class="lb" id="lb" hidden>
+  <button class="lb__close" id="lbClose" aria-label="閉じる">閉じる</button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="前へ"></button>
+  <figure class="lb__fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption><span class="num" id="lbCount"></span><span class="lb__cat" id="lbCat"></span><span class="lb__title" id="lbTitle"></span></figcaption>
+  </figure>
+  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="次へ"></button>
+</div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-line" viewBox="0 0 24 24"><path style="fill:var(--lb,#fff)" d="M12 2.6C5.900 2.600 1 6.500 1 11.300c0 4.300 3.900 7.900 9.200 8.600.4.100.800.300.800.700l-.2 1.600c-.1.500.3.800.9.500 2.500-1.400 5.800-3.500 7.700-5.700 1.700-1.700 2.600-3.600 2.600-5.700C23 6.500 18.100 2.600 12 2.600z"/><text x="12" y="13.700" text-anchor="middle" font-size="6.300" font-weight="900" font-family="Arial Black,Arial,Helvetica,sans-serif" letter-spacing="0" style="fill:var(--lt,#06c755)">LINE</text></symbol>
-  <symbol id="i-bottle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 2h4v4.500c0 1.500 2.500 3 2.500 6V20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7.500c0-3 2.500-4.500 2.500-6V2zM7.500 14h9"/></symbol>
-  <symbol id="i-flow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path style="fill:var(--lb,#fff)" d="M12 2.6C5.9 2.6 1 6.5 1 11.3c0 4.3 3.9 7.9 9.2 8.6.4.1.8.3.8.7l-.2 1.6c-.1.5.3.8.9.5 2.5-1.4 5.8-3.5 7.7-5.7 1.7-1.7 2.6-3.6 2.6-5.7C23 6.5 18.1 2.6 12 2.6z"/><text x="12" y="13.7" text-anchor="middle" font-size="6.3" font-weight="900" font-family="Arial Black,Arial,Helvetica,sans-serif" style="fill:var(--lt,#06c755)">LINE</text></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 2h4v4.5c0 1.5 2.5 3 2.5 6V20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7.5c0-3 2.5-4.5 2.5-6V2zM7.5 14h9"/></symbol>
+  <symbol id="i-works" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
 </svg>
 
-<script src="script.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
