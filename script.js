@@ -30,21 +30,21 @@ $("#drinks").innerHTML = drinks.map((d, i) => `
   <button class="drink" data-i="${i}" aria-label="${d.name.replace(/<br>/g, " ")}の詳細">
     ${d.rec ? '<span class="tag">オススメ</span>' : ""}
     <span class="drink__img"><img src="${img(d.images[0])}" alt="" loading="lazy"></span>
-    <span class="drink__name">${d.name}</span>
+    <span class="drink__name">${d.name.replace(/<br>/g, " ")}</span>
     <span class="drink__alc">Alc: ${d.alcohol}</span>
     <span class="drink__price"><span class="num">${d.price}</span><small>（税込）</small></span>
     <span class="drink__more" aria-hidden="true">＋</span>
   </button>`).join("") + `
   <a class="drink-cta" href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener">
     <span class="num">26</span>
-    <span class="drink-cta__t">フレーバー違いを含め全26種。<br>迷ったらLINEでご相談ください。</span>
+    <span class="drink-cta__t">フレーバー違いを<wbr>含め<wbr>全26種。<br>迷ったら<wbr>LINEで<wbr>ご相談ください。</span>
     <span class="link-arrow"><svg class="ico"><use href="#i-line"/></svg>LINEで相談する</span>
   </a>`;
 
 /* モーダル */
 const modal = $("#modal");
 function openModal(d) {
-  $("#mName").innerHTML = d.name;
+  $("#mName").textContent = d.name.replace(/<br>/g, " ");
   $("#mType").textContent = d.type;
   $("#mDesc").textContent = d.desc;
   $("#mAlc").textContent = d.alcohol;
