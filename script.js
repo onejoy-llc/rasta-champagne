@@ -38,7 +38,7 @@ $("#drinks").innerHTML = drinks.map((d, i) => `
   <a class="drink-cta" href="https://line.me/R/ti/p/@293jfgjp" target="_blank" rel="noopener">
     <span class="num">26</span>
     <span class="drink-cta__t">フレーバー違いを含め全26種。<br>迷ったらLINEでご相談ください。</span>
-    <span class="link-arrow">LINEで相談する</span>
+    <span class="link-arrow"><svg class="ico"><use href="#i-line"/></svg>LINEで相談する</span>
   </a>`;
 
 /* モーダル */
