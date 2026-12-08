@@ -128,6 +128,7 @@ const SCHEMA = [
   { id: "contact", label: "お問い合わせ・LINE・Instagram", desc: "ページ最後の案内と、すべてのLINEボタンの行き先です。",
     groups: [
       { obj: "", fields: [T("line", "LINEのURL", "サイト内のLINEボタンはすべてここへ飛びます"), T("instagram", "InstagramのURL", "サイト内のInstagramボタンの行き先です。空にするとボタンを非表示にします")] },
+      { title: "Instagramの帯", obj: "insta", fields: [T("label", "小さい英字"), A("text", "文章", "空にすると文章だけ非表示"), T("button", "ボタンの文字", "サイト内のInstagramボタンすべてに使われます")] },
       { title: "ページ最後の案内", obj: "contact", fields: [I("image", "写真"), T("title", "見出し"), T("lead", "太字の一文"), A("text", "説明"), T("button", "ボタンの文字")] },
     ] },
   { id: "legal", label: "会社・法的表示", desc: "ページ下部の開閉する表示と、フッターの文字です。",

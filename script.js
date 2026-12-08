@@ -40,6 +40,11 @@ const IG = S.instagram || "";
 const igId = (IG.match(/instagram\.com\/([^/?#]+)/) || [])[1];
 document.querySelectorAll(".js-insta").forEach(a => { if (IG) a.href = IG; else a.hidden = true; });
 document.querySelectorAll(".js-insta-id").forEach(e => { e.textContent = igId ? "@" + igId : ""; });
+const IGT = S.insta || {};
+set("#instaLabel", esc(IGT.label));
+set("#instaText", ph(IGT.text));
+if ($("#instaText")) $("#instaText").hidden = !IGT.text;
+document.querySelectorAll(".js-insta-btn").forEach(e => { e.textContent = IGT.button || "Instagramを見る"; });
 if (!IG) { document.body.classList.add("no-insta"); if ($("#insta")) $("#insta").hidden = true; }
 
 /* ---- ヒーロー ---- */
