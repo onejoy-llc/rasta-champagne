@@ -57,7 +57,7 @@ set("#worksIntro", ph(S.worksIntro));
 (() => {
   if (!works.length) { $("#gallery").hidden = true; $("#works").hidden = true; return; }
   // 流れる帯：実績の写真を2周分
-  let imgs = works.map(w => w.img);
+  let imgs = works.slice(0, 14).map(w => w.img);
   while (imgs.length < 8) imgs = imgs.concat(imgs);
   set("#strip", [...imgs, ...imgs].map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join(""));
 
