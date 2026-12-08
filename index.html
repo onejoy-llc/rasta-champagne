@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -35,7 +35,10 @@
     <a href="#flow">利用の流れ</a>
     <a href="#faq">よくあるご質問</a>
   </nav>
-  <a class="btn btn--line btn--sm header__line js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINE相談</a>
+  <div class="header__acts">
+    <a class="igmark header__insta js-insta" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+    <a class="btn btn--line btn--sm header__line js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINE相談</a>
+  </div>
 </header>
 
 <main id="top">
@@ -50,7 +53,10 @@
     <p class="hero__lead" id="heroLead"></p>
     <p class="hero__sub" id="heroSub"></p>
     <div class="hero__cta">
-      <a class="btn btn--line btn--xl js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg><span id="heroBtn"></span></a>
+      <div class="btns">
+        <a class="btn btn--line btn--xl js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg><span id="heroBtn"></span></a>
+        <a class="btn btn--insta btn--xl js-insta" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg>Instagramを見る</a>
+      </div>
       <a class="link-arrow" href="#lineup">商品一覧＆価格を見る</a>
     </div>
   </div>
@@ -85,9 +91,23 @@
     </div>
     <p class="head__note" id="worksIntro"></p>
   </header>
-  <div class="filters" id="worksFilters"></div>
   <div class="works" id="worksGrid"></div>
-  <div class="works__more"><button class="link-arrow" id="worksMore" hidden>もっと見る</button></div>
+  <div class="works__more"><a class="link-arrow" id="worksMore" href="works.html" hidden>制作実績をすべて見る</a></div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta" id="insta">
+  <a class="insta__in js-insta" href="#" target="_blank" rel="noopener">
+    <div class="insta__l">
+      <p class="sec-no">OFFICIAL INSTAGRAM</p>
+      <p class="insta__word" aria-hidden="true">INSTAGRAM</p>
+    </div>
+    <div class="insta__r">
+      <p class="insta__id"><span class="igmark"><svg class="ico"><use href="#i-insta"/></svg></span><span class="js-insta-id"></span></p>
+      <p class="insta__txt">公式Instagramは<wbr>こちらから。</p>
+      <span class="btn btn--insta btn--lg"><svg class="ico"><use href="#i-insta"/></svg>Instagramを見る</span>
+    </div>
+  </a>
 </section>
 
 <!-- LINEUP -->
@@ -128,7 +148,10 @@
     <h2 data-fit><span class="gold" id="ctaTitle"></span></h2>
     <p class="cta__lead" id="ctaLead" data-fit></p>
     <p class="cta__text" id="ctaText"></p>
-    <a class="btn btn--line btn--xl js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg><span id="ctaBtn"></span></a>
+    <div class="btns">
+      <a class="btn btn--line btn--xl js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg><span id="ctaBtn"></span></a>
+      <a class="btn btn--insta btn--xl js-insta" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg>Instagramを見る</a>
+    </div>
   </div>
 </section>
 
@@ -145,6 +168,7 @@
     <a href="#lineup">商品一覧＆価格</a>
     <a href="#flow">FLOW</a>
   </nav>
+  <a class="footer__insta js-insta" href="#" target="_blank" rel="noopener"><span class="igmark"><svg class="ico"><use href="#i-insta"/></svg></span><span>Instagram <b class="js-insta-id"></b></span></a>
   <p class="footer__warn" id="footWarn"></p>
   <p class="footer__copy" id="footCopy"></p>
 </footer>
@@ -153,6 +177,7 @@
 <nav class="dock" aria-label="クイックメニュー">
   <a href="#lineup" class="dock__sub"><svg class="ico"><use href="#i-bottle"/></svg><span>商品・価格</span></a>
   <a href="#works" class="dock__sub"><svg class="ico"><use href="#i-works"/></svg><span>制作実績</span></a>
+  <a href="#" target="_blank" rel="noopener" class="dock__sub dock__insta js-insta"><span class="igmark"><svg class="ico"><use href="#i-insta"/></svg></span><span>Instagram</span></a>
   <a href="#" target="_blank" rel="noopener" class="dock__main js-line">
     <svg class="ico"><use href="#i-line"/></svg>
     <span><small>24時間受付・デザイン無料</small>LINEで無料相談</span>
@@ -196,9 +221,10 @@
   <symbol id="i-line" viewBox="0 0 24 24"><path style="fill:var(--lb,#fff)" d="M12 2.6C5.9 2.6 1 6.5 1 11.3c0 4.3 3.9 7.9 9.2 8.6.4.1.8.3.8.7l-.2 1.6c-.1.5.3.8.9.5 2.5-1.4 5.8-3.5 7.7-5.7 1.7-1.7 2.6-3.6 2.6-5.7C23 6.5 18.1 2.6 12 2.6z"/><text x="12" y="13.7" text-anchor="middle" font-size="6.3" font-weight="900" font-family="Arial Black,Arial,Helvetica,sans-serif" style="fill:var(--lt,#06c755)">LINE</text></symbol>
   <symbol id="i-bottle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 2h4v4.5c0 1.5 2.5 3 2.5 6V20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7.5c0-3 2.5-4.5 2.5-6V2zM7.5 14h9"/></symbol>
   <symbol id="i-works" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.1" cy="6.9" r="1.2" fill="currentColor"/></symbol>
 </svg>
 
-<script src="data.js?v=5"></script>
-<script src="script.js?v=5"></script>
+<script src="data.js?v=9"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

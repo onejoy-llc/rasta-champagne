@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>制作実績｜ラスタシャンパン</title>
+<meta name="description" content="ラスタシャンパンがこれまでに制作したオリジナルシャンパン（オリシャン）の実績一覧です。">
+<meta name="theme-color" content="#0a0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body data-works-all>
+
+<!-- 年齢確認 -->
+<div id="age" class="age" hidden>
+  <div class="age__box">
+    <i class="tri"></i>
+    <p class="wordmark wordmark--lg">RASTA <span>CHAMPAGNE</span></p>
+    <h2>あなたは20歳以上ですか？</h2>
+    <p class="age__note">このウェブサイトには<wbr>お酒に関する<wbr>コンテンツが<wbr>含まれています。<br>20歳未満の方の<wbr>閲覧は<wbr>固くお断りいたします。</p>
+    <button id="ageYes" class="btn btn--gold btn--block">はい、20歳以上です</button>
+    <button id="ageNo" class="age__no">いいえ、20歳未満です</button>
+    <p class="age__stop">STOP! UNDERAGE DRINKING</p>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <a href="index.html" class="wordmark">RASTA <span>CHAMPAGNE</span></a>
+  <nav class="nav">
+    <a href="index.html#reason">選ばれる理由</a>
+    <a href="works.html" aria-current="page">制作実績</a>
+    <a href="index.html#lineup">商品一覧＆価格</a>
+    <a href="index.html#flow">利用の流れ</a>
+    <a href="index.html#faq">よくあるご質問</a>
+  </nav>
+  <div class="header__acts">
+    <a class="igmark header__insta js-insta" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+    <a class="btn btn--line btn--sm header__line js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg>LINE相談</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="sec page" id="works">
+  <a class="back" href="index.html">トップページへ戻る</a>
+  <header class="head head--row">
+    <div>
+      <p class="sec-no">WORKS</p>
+      <h1>制作実績</h1>
+    </div>
+    <div class="page__meta">
+      <p class="page__count" id="worksCount"></p>
+      <p class="head__note" id="worksIntro"></p>
+    </div>
+  </header>
+  <div class="filters" id="worksFilters"></div>
+  <div class="works" id="worksGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<!-- INSTAGRAM -->
+<section class="insta" id="insta">
+  <a class="insta__in js-insta" href="#" target="_blank" rel="noopener">
+    <div class="insta__l">
+      <p class="sec-no">OFFICIAL INSTAGRAM</p>
+      <p class="insta__word" aria-hidden="true">INSTAGRAM</p>
+    </div>
+    <div class="insta__r">
+      <p class="insta__id"><span class="igmark"><svg class="ico"><use href="#i-insta"/></svg></span><span class="js-insta-id"></span></p>
+      <p class="insta__txt">公式Instagramは<wbr>こちらから。</p>
+      <span class="btn btn--insta btn--lg"><svg class="ico"><use href="#i-insta"/></svg>Instagramを見る</span>
+    </div>
+  </a>
+</section>
+
+<section class="cta" id="contact">
+  <div class="cta__photo"><img id="ctaImg" loading="lazy" alt=""></div>
+  <div class="cta__body reveal">
+    <p class="sec-no">CONTACT</p>
+    <h2 data-fit><span class="gold" id="ctaTitle"></span></h2>
+    <p class="cta__lead" id="ctaLead" data-fit></p>
+    <p class="cta__text" id="ctaText"></p>
+    <div class="btns">
+      <a class="btn btn--line btn--xl js-line" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-line"/></svg><span id="ctaBtn"></span></a>
+      <a class="btn btn--insta btn--xl js-insta" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg>Instagramを見る</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <i class="tri"></i>
+  <a href="index.html" class="wordmark wordmark--lg">RASTA <span>CHAMPAGNE</span></a>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="works.html">WORKS</a>
+    <a href="index.html#lineup">商品一覧＆価格</a>
+    <a href="index.html#flow">FLOW</a>
+  </nav>
+  <a class="footer__insta js-insta" href="#" target="_blank" rel="noopener"><span class="igmark"><svg class="ico"><use href="#i-insta"/></svg></span><span>Instagram <b class="js-insta-id"></b></span></a>
+  <p class="footer__warn" id="footWarn"></p>
+  <p class="footer__copy" id="footCopy"></p>
+</footer>
+
+<!-- スマホ用 下部固定ボタン -->
+<nav class="dock" aria-label="クイックメニュー">
+  <a href="index.html" class="dock__sub"><svg class="ico"><use href="#i-home"/></svg><span>トップ</span></a>
+  <a href="index.html#lineup" class="dock__sub"><svg class="ico"><use href="#i-bottle"/></svg><span>商品・価格</span></a>
+  <a href="#" target="_blank" rel="noopener" class="dock__sub dock__insta js-insta"><span class="igmark"><svg class="ico"><use href="#i-insta"/></svg></span><span>Instagram</span></a>
+  <a href="#" target="_blank" rel="noopener" class="dock__main js-line">
+    <svg class="ico"><use href="#i-line"/></svg>
+    <span><small>24時間受付・デザイン無料</small>LINEで無料相談</span>
+  </a>
+</nav>
+
+<!-- 制作実績の拡大表示 -->
+<div class="lb" id="lb" hidden>
+  <button class="lb__close" id="lbClose" aria-label="閉じる">閉じる</button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" aria-label="前へ"></button>
+  <figure class="lb__fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption><span class="num" id="lbCount"></span><span class="lb__cat" id="lbCat"></span><span class="lb__title" id="lbTitle"></span></figcaption>
+  </figure>
+  <button class="lb__nav lb__nav--next" id="lbNext" aria-label="次へ"></button>
+</div>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-line" viewBox="0 0 24 24"><path style="fill:var(--lb,#fff)" d="M12 2.6C5.9 2.6 1 6.5 1 11.3c0 4.3 3.9 7.9 9.2 8.6.4.1.8.3.8.7l-.2 1.6c-.1.5.3.8.9.5 2.5-1.4 5.8-3.5 7.7-5.7 1.7-1.7 2.6-3.6 2.6-5.7C23 6.5 18.1 2.6 12 2.6z"/><text x="12" y="13.7" text-anchor="middle" font-size="6.3" font-weight="900" font-family="Arial Black,Arial,Helvetica,sans-serif" style="fill:var(--lt,#06c755)">LINE</text></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M10 2h4v4.5c0 1.5 2.5 3 2.5 6V20a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-7.5c0-3 2.5-4.5 2.5-6V2zM7.5 14h9"/></symbol>
+  <symbol id="i-works" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.1" cy="6.9" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<script src="data.js?v=9"></script>
+<script src="script.js?v=9"></script>
+</body>
+</html>

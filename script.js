@@ -36,10 +36,15 @@ const no = i => String(i + 1).padStart(2, "0");
 
 /* ---- 共通 ---- */
 document.querySelectorAll(".js-line").forEach(a => { a.href = S.line || "#"; });
+const IG = S.instagram || "";
+const igId = (IG.match(/instagram\.com\/([^/?#]+)/) || [])[1];
+document.querySelectorAll(".js-insta").forEach(a => { if (IG) a.href = IG; else a.hidden = true; });
+document.querySelectorAll(".js-insta-id").forEach(e => { e.textContent = igId ? "@" + igId : ""; });
+if (!IG) { document.body.classList.add("no-insta"); if ($("#insta")) $("#insta").hidden = true; }
 
 /* ---- ヒーロー ---- */
 const H = S.hero || {};
-$("#heroImg").src = H.image || "";
+if ($("#heroImg")) $("#heroImg").src = H.image || "";
 set("#heroKicker", esc(H.kicker));
 set("#heroSmall", esc(H.small));
 set("#heroBig", esc(H.big));
@@ -55,34 +60,37 @@ const works = pub(S.works).filter(w => w.img);
 set("#galleryCap", ph((S.gallery || {}).caption));
 set("#worksIntro", ph(S.worksIntro));
 (() => {
-  if (!works.length) { $("#gallery").hidden = true; $("#works").hidden = true; return; }
+  // 一覧ページ（works.html）は全件、トップページは最初の数件だけ
+  const ALL = document.body.hasAttribute("data-works-all");
+  if (!$("#worksGrid")) return;
+  if (!works.length) { if ($("#gallery")) $("#gallery").hidden = true; $("#works").hidden = true; return; }
   // 流れる帯：実績の写真を2周分
   let imgs = works.slice(0, 14).map(w => w.img);
   while (imgs.length < 8) imgs = imgs.concat(imgs);
   set("#strip", [...imgs, ...imgs].map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join(""));
 
   const cats = [...new Set(works.map(w => (w.cat || "").trim()).filter(Boolean))];
-  let cat = "", showAll = false, shown = [];
+  let cat = "", shown = [];
   const limit = () => innerWidth < 640 ? 6 : innerWidth < 1100 ? 9 : 8;
   const grid = $("#worksGrid"), more = $("#worksMore"), filters = $("#worksFilters");
   function draw() {
     const list = cat ? works.filter(w => (w.cat || "").trim() === cat) : works;
-    shown = showAll ? list : list.slice(0, limit());
+    shown = ALL ? list : list.slice(0, limit());
     grid.innerHTML = shown.map((w, i) => `
       <button class="work" data-i="${i}" aria-label="${esc(w.title || "制作実績")}を拡大">
         <img src="${esc(w.img)}" alt="${esc(w.title || "")}" loading="lazy">
         <span class="work__no num">${no(i)}</span>
         ${w.title || w.cat ? `<span class="work__cap">${w.cat ? `<span class="work__cat">${esc(w.cat)}</span>` : ""}${w.title ? `<span class="work__title">${esc(w.title)}</span>` : ""}</span>` : ""}
       </button>`).join("");
-    more.hidden = showAll || list.length <= shown.length;
-    more.textContent = `もっと見る（全${list.length}件）`;
-    filters.querySelectorAll("button").forEach(b => b.classList.toggle("is-on", b.dataset.cat === cat));
+    if (more) { more.hidden = list.length <= shown.length; more.textContent = `制作実績をすべて見る（全${list.length}件）`; }
+    set("#worksCount", `<b class="num">${list.length}</b>件`);
+    if (filters) filters.querySelectorAll("button").forEach(b => b.classList.toggle("is-on", b.dataset.cat === cat));
   }
-  if (cats.length) {
+  if (ALL && cats.length) {
     filters.innerHTML = [["", "すべて"], ...cats.map(c => [c, c])].map(([v, l]) => `<button data-cat="${esc(v)}">${esc(l)}</button>`).join("");
-    filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cat = b.dataset.cat; showAll = false; draw(); } });
+    filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cat = b.dataset.cat; draw(); } });
   }
-  more.addEventListener("click", () => { showAll = true; draw(); });
+  if (!ALL) { let lw = innerWidth; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; draw(); } }); }
   draw();
 
   /* 拡大表示 */
@@ -168,7 +176,7 @@ set("#flowList", (S.flow || []).map((f, i) => `
   <li class="reveal"><figure><img loading="lazy" src="${esc(f.img)}" alt=""></figure><span class="flow__no">${no(i)}</span><h3>${esc(f.title)}</h3><p>${ph(f.text)}${f.note ? `<small>${ph(f.note)}</small>` : ""}</p></li>`).join(""));
 set("#faqList", (S.faq || []).map((f, i) => `<details class="reveal"${i ? "" : " open"}><summary>${esc(f.q)}</summary><p>${ph(f.a)}</p></details>`).join(""));
 const K = S.contact || {};
-$("#ctaImg").src = K.image || "";
+if ($("#ctaImg")) $("#ctaImg").src = K.image || "";
 set("#ctaTitle", esc(K.title)); set("#ctaLead", esc(K.lead)); set("#ctaText", ph(K.text)); set("#ctaBtn", esc(K.button));
 set("#legal", (S.legal || []).map(l => `<details><summary>${esc(l.title)}</summary><dl>${(l.rows || []).map(r => `<dt>${esc(r.k)}</dt><dd>${plain(r.v)}</dd>`).join("")}</dl></details>`).join(""));
 const F = S.footer || {};
@@ -195,6 +203,7 @@ function closeModal() {
   document.body.classList.remove("lock");
   setTimeout(() => { modal.hidden = true; }, 300);
 }
+if (modal) {
 $("#drinks").addEventListener("click", e => { const c = e.target.closest(".drink"); if (c) openModal(drinks[c.dataset.i]); });
 $("#mThumbs").addEventListener("click", e => {
   if (e.target.tagName !== "IMG") return;
@@ -204,6 +213,7 @@ $("#mThumbs").addEventListener("click", e => {
 $("#mClose").addEventListener("click", closeModal);
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+}
 
 /* ---- 年齢確認 ---- */
 const age = $("#age");
@@ -237,7 +247,7 @@ function fit() {
     if (w && c > w + 1) el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * w / c * 100) / 100 + "px";
   });
 }
-$("#heroLead").setAttribute("data-fit", "");
+if ($("#heroLead")) $("#heroLead").setAttribute("data-fit", "");
 fit();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 120); });

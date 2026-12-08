@@ -125,9 +125,9 @@ const SCHEMA = [
     list: { k: "flow", name: "ステップ", thumb: "img", title: f => f.title, blank: { img: "", title: "", text: "", note: "" }, fields: [I("img", "写真"), T("title", "見出し"), A("text", "説明"), T("note", "注意書き（小さい文字）", "空欄でもOK")] } },
   { id: "faq", label: "よくあるご質問", desc: "",
     list: { k: "faq", name: "質問", title: f => f.q, blank: { q: "", a: "" }, fields: [T("q", "質問"), A("a", "答え")] } },
-  { id: "contact", label: "お問い合わせ・LINE", desc: "ページ最後の案内と、すべてのLINEボタンの行き先です。",
+  { id: "contact", label: "お問い合わせ・LINE・Instagram", desc: "ページ最後の案内と、すべてのLINEボタンの行き先です。",
     groups: [
-      { obj: "", fields: [T("line", "LINEのURL", "サイト内のLINEボタンはすべてここへ飛びます")] },
+      { obj: "", fields: [T("line", "LINEのURL", "サイト内のLINEボタンはすべてここへ飛びます"), T("instagram", "InstagramのURL", "サイト内のInstagramボタンの行き先です。空にするとボタンを非表示にします")] },
       { title: "ページ最後の案内", obj: "contact", fields: [I("image", "写真"), T("title", "見出し"), T("lead", "太字の一文"), A("text", "説明"), T("button", "ボタンの文字")] },
     ] },
   { id: "legal", label: "会社・法的表示", desc: "ページ下部の開閉する表示と、フッターの文字です。",
