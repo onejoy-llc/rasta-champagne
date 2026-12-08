@@ -505,3 +505,8 @@ p,.drink-cta__t{text-wrap:pretty}
   .header__acts{gap:6px}
   .header__acts .btn--sm{padding:0 11px;gap:.4em;letter-spacing:.04em}
 }
+
+/* 案内タイル：商品数に合わせて行の残りを埋める */
+.drink-cta{grid-column:var(--c2,1) / -1}
+@media (min-width:640px){.drink-cta{grid-column:var(--c3,1) / -1}}
+@media (min-width:1100px){.drink-cta{grid-column:var(--c4,1) / -1}}

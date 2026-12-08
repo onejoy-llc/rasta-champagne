@@ -142,7 +142,7 @@ set("#drinks", drinks.map((d, i) => `
     <span class="drink__price"><span class="num">${esc(d.price)}</span><small>（税込）</small></span>
     <span class="drink__more" aria-hidden="true">＋</span>
   </button>`).join("") + (T.text ? `
-  <a class="drink-cta" href="${esc(S.line || "#")}" target="_blank" rel="noopener">
+  <a class="drink-cta" style="--c2:${drinks.length % 2 + 1};--c3:${drinks.length % 3 + 1};--c4:${drinks.length % 4 + 1}" href="${esc(S.line || "#")}" target="_blank" rel="noopener">
     <span class="num">${esc(T.number)}</span>
     <span class="drink-cta__t">${ph(T.text)}</span>
     <span class="link-arrow">${lineIco}LINEで相談する</span>
